@@ -1,0 +1,24 @@
+{
+    "name": "levu2005/php2",
+    "autoload": {
+        "psr-4": {
+            "levu2025\\Php2\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "LevuLevu2005",
+            "email": "vulvpk03964@gmail.com"
+        }
+    ],
+    "require": {
+        "vlucas/phpdotenv": "*",
+        "google/apiclient": "*",
+        "phpmailer/phpmailer": "*",
+        "illuminate/view": "*",
+        "illuminate/filesystem": "*",
+        "illuminate/events": "*",
+        "jenssegers/blade": "^2.0",
+        "facebook/graph-sdk": "*"
+    }
+}
