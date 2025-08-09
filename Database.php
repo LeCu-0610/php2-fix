@@ -16,10 +16,16 @@ class Database
         $this->conn = null;
 
         try {
+            // Use default values if environment variables are not set
+            $host = $_ENV['DB_HOST'] ?? '127.0.0.1';
+            $dbname = $_ENV['DB_NAME'] ?? 'php2025';
+            $user = $_ENV['DB_USER'] ?? 'root';
+            $pass = $_ENV['DB_PASS'] ?? '';
+            
             $this->conn = new PDO(
-                "mysql:host=" . $_ENV['DB_HOST'] . ";dbname=" . $_ENV['DB_NAME'],
-                $_ENV['DB_USER'],
-                $_ENV['DB_PASS']
+                "mysql:host=" . $host . ";dbname=" . $dbname,
+                $user,
+                $pass
             );
             $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $exception) {

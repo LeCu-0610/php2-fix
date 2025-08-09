@@ -275,6 +275,22 @@ class OrderController extends BaseController
     }
 
     /**
+     * Legacy method: trackOrder (alias for track)
+     */
+    public function trackOrder()
+    {
+        return $this->track();
+    }
+
+    /**
+     * Legacy method: createOrder (alias for processCheckout)
+     */
+    public function createOrder()
+    {
+        return $this->processCheckout();
+    }
+
+    /**
      * Admin: Update order status
      */
     public function updateStatus($id)

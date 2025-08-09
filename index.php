@@ -1,8 +1,6 @@
 <?php
 // Initialize error reporting for development
 
-use Google\Service\Compute\Resource\Routers;
-
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
@@ -26,14 +24,33 @@ require_once "controller/ProductVariantController.php";
 require_once "controller/CartController.php";
 require_once "controller/OrderController.php";
 require_once "controller/VnpayController.php";
+require_once "controller/FavoriteController.php";
+require_once "controller/AddressController.php";
+require_once "controller/RatingController.php";
+require_once "controller/CouponController.php";
+
+// Load models
+require_once "model/BaseModel.php";
+require_once "model/UserModel.php";
+require_once "model/ProductModel.php";
+require_once "model/CategoryModel.php";
+require_once "model/SizeModel.php";
+require_once "model/ColorModel.php";
+require_once "model/ProductVariantModel.php";
+require_once "model/CartModel.php";
+require_once "model/OrderModel.php";
+require_once "model/FavoriteModel.php";
+require_once "model/AddressModel.php";
+require_once "model/RatingModel.php";
+require_once "model/CouponModel.php";
 
 // Load router and middleware
-require_once __DIR__ . "/router/routers.php";
+require_once __DIR__ . "/router/Router.php";
 require_once __DIR__ . "/middleware.php";
 
 
 // Initialize router
-$router = new Routers();
+$router = new Router();
 
 
 // Add global middleware

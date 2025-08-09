@@ -346,6 +346,44 @@ class ProductController extends BaseController
     }
 
     /**
+     * API: Search suggestions for autocomplete
+     */
+    public function searchSuggestions()
+    {
+        try {
+            $query = $_GET['q'] ?? '';
+            $limit = min(10, max(1, (int)($_GET['limit'] ?? 5)));
+            
+            if (empty($query) || strlen($query) < 2) {
+                $this->jsonResponse(['suggestions' => []]);
+            }
+
+            $products = $this->productModel->searchProducts($query, $limit);
+            $suggestions = array_map(function($product) {
+                return [
+                    'id' => $product['id'],
+                    'name' => $product['name'],
+                    'price' => $product['price'],
+                    'image' => $product['image']
+                ];
+            }, $products);
+            
+            $this->jsonResponse(['suggestions' => $suggestions]);
+        } catch (Exception $e) {
+            $this->logActivity('product_search_suggestions_error', $e->getMessage());
+            $this->jsonResponse(['error' => 'Search suggestions failed'], 500);
+        }
+    }
+
+    /**
+     * Legacy method: index2 (alias for frontendIndex)
+     */
+    public function index2()
+    {
+        return $this->frontendIndex();
+    }
+
+    /**
      * Admin: Get product statistics
      */
     public function getStats()

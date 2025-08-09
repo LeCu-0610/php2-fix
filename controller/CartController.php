@@ -240,5 +240,37 @@ class CartController extends BaseController
             $this->jsonResponse(['error' => 'Failed to validate cart'], 500);
         }
     }
+
+    /**
+     * Legacy method: addCart (alias for addToCart)
+     */
+    public function addCart()
+    {
+        return $this->addToCart();
+    }
+
+    /**
+     * Legacy method: delete (alias for removeFromCart)
+     */
+    public function delete($cartId)
+    {
+        return $this->removeFromCart($cartId);
+    }
+
+    /**
+     * Legacy method: deleteAll (alias for clearCart)
+     */
+    public function deleteAll()
+    {
+        return $this->clearCart();
+    }
+
+    /**
+     * Legacy method: update (alias for updateCart)
+     */
+    public function update()
+    {
+        return $this->updateCart();
+    }
 }
 ?>

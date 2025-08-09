@@ -520,5 +520,66 @@ class AuthController extends BaseController
             $this->redirect('/admin/users');
         }
     }
+
+    /**
+     * Legacy method: indexUser (alias for adminUsers)
+     */
+    public function indexUser()
+    {
+        return $this->adminUsers();
+    }
+
+    /**
+     * Legacy method: editRole (alias for adminEditUser)
+     */
+    public function editRole($id)
+    {
+        return $this->adminEditUser($id);
+    }
+
+    /**
+     * Legacy method: delete (alias for adminDeleteUser)
+     */
+    public function delete($id)
+    {
+        return $this->adminDeleteUser($id);
+    }
+
+    /**
+     * Show user profile by ID (for legacy compatibility)
+     */
+    public function show($id)
+    {
+        $this->requireAuth();
+        
+        // Check if user can view this profile
+        $currentUser = $this->getCurrentUser();
+        if ($currentUser['id'] != $id && $currentUser['role'] !== 'admin') {
+            $this->setSweetAlert('Access denied', 'error');
+            $this->redirect('/profile');
+        }
+        
+        try {
+            $user = $this->userModel->getUserById($id);
+            if (!$user) {
+                $this->setSweetAlert('User not found', 'error');
+                $this->redirect('/profile');
+            }
+            
+            $this->render('profile/index', ['user' => $user], 'User Profile');
+        } catch (Exception $e) {
+            $this->logActivity('show_profile_error', $e->getMessage());
+            $this->handleError('Failed to load profile');
+        }
+    }
+
+    /**
+     * Handle unauthorized access
+     */
+    public function unauthorized()
+    {
+        http_response_code(401);
+        $this->render('errors/unauthorized', [], 'Unauthorized');
+    }
 }
 ?>
